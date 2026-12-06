@@ -72,6 +72,43 @@ textarea{resize:vertical;min-height:96px;line-height:1.6}
 .tag{background:rgba(255,255,255,.7);border-radius:99px;padding:.1em .6em;font-weight:700}
 .empty{text-align:center;padding:40px;color:#9a8a6a;column-span:all}
 .pend{outline:2px dashed rgba(0,0,0,.25)}
+/* ---------- admin ---------- */
+.adm-link{background:none;border:0;color:#a08a5a;font-size:13px;cursor:pointer;text-decoration:underline;margin-left:8px}
+#adm{position:fixed;inset:0;z-index:50;background:#fff6e6;display:none;flex-direction:column}
+#adm.on{display:flex}
+.adm-top{background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;flex-wrap:wrap;box-shadow:0 3px 0 var(--red2)}
+.adm-top h2{margin:0;font-size:20px;font-weight:900;flex:1;min-width:200px}
+.adm-top button{background:#fff;color:var(--red);border:0;border-radius:99px;padding:.4em 1em;font-weight:900;cursor:pointer}
+.adm-login{margin:auto;background:#fff;border-radius:18px;padding:26px;width:min(92vw,360px);box-shadow:0 6px 0 #f0d9a8,0 10px 30px rgba(140,90,0,.12);text-align:center}
+.adm-login h3{margin:0 0 6px;font-size:22px}.adm-login p{margin:0 0 14px;color:#8a6a2a;font-size:14px}
+.adm-login input{width:100%;font-size:17px;border:2px solid #ead9b8;border-radius:10px;padding:.6em .8em;margin-bottom:10px}
+.adm-body{flex:1;overflow:auto;padding:16px 18px 40px}
+.adm-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.adm-bar input,.adm-bar select{border:2px solid #ead9b8;border-radius:10px;padding:.45em .7em;background:#fff}
+.adm-bar select{width:auto}.adm-bar input{flex:1;min-width:180px;width:auto}
+.btn{border:0;border-radius:10px;padding:.5em 1em;font-weight:900;cursor:pointer;background:var(--ink);color:#fff;white-space:nowrap}
+.btn.g{background:#1f8a4c}.btn.y{background:var(--gold);color:var(--ink)}.btn.l{background:#fff;color:var(--ink);border:2px solid #ead9b8}
+.adm-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.adm-stats span{background:#fff;border-radius:10px;padding:.35em .8em;font-size:14px;border:2px solid #f0d9a8}
+.adm-stats b{font-size:18px;margin-left:4px}
+.tw{overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 4px 0 #f0d9a8,0 8px 24px rgba(140,90,0,.1)}
+table.adm{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+table.adm th{position:sticky;top:0;background:#2a2233;color:#fff;text-align:left;padding:10px;font-weight:700;white-space:nowrap;z-index:1}
+table.adm td{padding:9px 10px;border-bottom:1px solid #f3e6cc;vertical-align:top}
+table.adm tr:nth-child(even) td{background:#fffbf2}
+table.adm tr.hid td{color:#9a9a9a}
+table.adm td.msgc{min-width:260px;max-width:420px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+table.adm td.tm{white-space:nowrap;font-variant-numeric:tabular-nums;color:#6a5a3a}
+.sw-dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.pill{display:inline-block;border-radius:99px;padding:.15em .7em;font-weight:700;font-size:13px;white-space:nowrap;border:0;cursor:pointer}
+.pill.Y{background:#d6f5e0;color:#1f7a44}.pill.N{background:#eee;color:#777}.pill.P{background:#fff1c9;color:#9a6a00}
+.tp{background:#f3ecff;border-radius:99px;padding:.1em .6em;white-space:nowrap}
+.ops{white-space:nowrap}.ops button{border:0;border-radius:8px;padding:.35em .7em;font-weight:700;cursor:pointer;margin:0 2px 4px 0}
+.ops .e{background:#cdeeff}.ops .d{background:#ffd6dc}.ops .d.sure{background:var(--red);color:#fff}.ops .s{background:#d6f5e0}
+table.adm input,table.adm select,table.adm textarea{width:100%;border:2px solid #f6b81c;border-radius:8px;padding:.3em .5em;font-size:14px}
+table.adm textarea{min-height:70px}
+.adm-msg{min-height:1.4em;font-weight:700;margin:6px 0}.adm-msg.err{color:var(--red)}.adm-msg.ok{color:#1f8a4c}
+@media print{body>*:not(#adm){display:none!important}#adm{position:static;display:block!important;background:#fff}.adm-top button,.adm-bar,.ops,.adm-msg{display:none!important}.adm-top{background:#fff;color:#000;box-shadow:none}.tw{box-shadow:none;overflow:visible}table.adm{min-width:0}table.adm th{position:static;background:#eee;color:#000}table.adm th:last-child,table.adm td:last-child{display:none}}
 footer{text-align:center;font-size:13px;color:#a08a5a;padding:0 0 30px}
 </style>
 </head>
@@ -133,6 +170,29 @@ footer{text-align:center;font-size:13px;color:#a08a5a;padding:0 0 30px}
   </div>
 </main>
 <footer>嘉義市興嘉國民小學 ・ 34 週年校慶</footer>
+<div id="adm" role="dialog" aria-label="管理者後台">
+  <div class="adm-top"><h2>🔒 校慶留言牆・管理者後台</h2><button id="aOut" hidden>登出</button><button id="aClose">✕ 關閉</button></div>
+  <form class="adm-login" id="aLogin">
+    <h3>管理者登入</h3><p id="aHint">請輸入 Code.gs 裡設定的管理密碼</p>
+    <input type="password" id="aPw" placeholder="管理密碼" autocomplete="current-password">
+    <button class="send" type="submit" id="aGo">登入</button>
+    <div class="adm-msg err" id="aLoginMsg"></div>
+  </form>
+  <div class="adm-body" id="aBody" hidden>
+    <div class="adm-stats" id="aStats"></div>
+    <div class="adm-bar">
+      <input type="search" id="aQ" placeholder="🔍 搜尋姓名、班級或留言內容">
+      <select id="aTopic"></select>
+      <select id="aShow"><option value="">全部狀態</option><option value="Y">顯示中</option><option value="N">已隱藏</option><option value="待審">待審</option></select>
+      <button class="btn l" id="aReload" type="button">🔄 重新整理</button>
+      <button class="btn g" id="aXls" type="button">📊 匯出 Excel</button>
+      <button class="btn y" id="aCsv" type="button">📄 匯出 CSV</button>
+      <button class="btn" id="aPrint" type="button">🖨️ 列印</button>
+    </div>
+    <div class="adm-msg" id="aMsg" role="status"></div>
+    <div class="tw"><table class="adm"><thead><tr><th>#</th><th>時間</th><th>身分</th><th>姓名</th><th>班級</th><th>主題</th><th>留言</th><th>狀態</th><th>操作</th></tr></thead><tbody id="aRows"></tbody></table></div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -243,6 +303,99 @@ $('fm').onsubmit=async e=>{e.preventDefault();const box=$('fMsgBox');
  }catch(err){box.className='msg err';box.textContent='送出失敗了，請檢查網路後再試一次。'}
  $('send').disabled=false};
 load();setInterval(()=>{if(GAS_URL&&!document.hidden)load()},60000);
+</script>
+
+<script>
+/* =================== 管理者後台 =================== */
+{
+const A={pw:'',rows:[],edit:-1,sure:-1};
+const SHOWN={Y:'✅ 顯示中',N:'🚫 已隱藏','待審':'⏳ 待審'};
+const pc=s=>s==='Y'?'Y':s==='N'?'N':'P';
+const fmt=t=>{if(!t)return '';const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const tn=k=>(TK[k]||TK.bless).name;
+$('aTopic').innerHTML='<option value="">全部主題</option>'+TOPICS.map(t=>`<option value="${t.k}">${t.ic} ${t.name}</option>`).join('');
+function open_(){$('adm').classList.add('on');document.body.style.overflow='hidden';
+ try{A.pw=sessionStorage.getItem('xj34adm')||''}catch(e){}
+ if(!GAS_URL)$('aHint').textContent='預覽模式：輸入任何密碼都能試用（只會改到這台裝置的示範資料）';
+ if(A.pw)login(true);else setTimeout(()=>$('aPw').focus(),50)}
+function close_(){$('adm').classList.remove('on');document.body.style.overflow='';if(GAS_URL)load()}
+$('aClose').onclick=close_;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('adm').classList.contains('on'))close_()});
+document.querySelector('footer').insertAdjacentHTML('beforeend',' <button class="adm-link" id="aOpen" type="button">🔒 管理者</button>');
+$('aOpen').onclick=open_;if(location.hash==='#admin')setTimeout(open_,300);
+
+/* 預覽模式的示範資料庫 */
+let demo=null;
+function demoDB(){if(!demo)demo=items.map((m,i)=>({...m,r:i+2,show:'Y'}));return demo}
+async function api(op,extra){
+ if(!GAS_URL){const db=demoDB();
+  if(op==='list')return {ok:true,rows:db.map((x,i)=>({...x,r:i+2}))};
+  const i=extra.r-2;if(!db[i]||db[i].t!==extra.t)return {ok:false,error:'changed'};
+  if(op==='delete')db.splice(i,1);else Object.assign(db[i],{role:extra.role,name:extra.name,cls:extra.cls,topic:extra.topic,msg:extra.msg,show:extra.show});
+  items=db.filter(x=>x.show==='Y').map(x=>({...x,name:mask(x.name,x.role)}));render();return {ok:true}}
+ const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin',pw:A.pw,op,...(extra||{})})});
+ return r.json()}
+const ERR={badpw:'密碼不對喔，請再試一次。',nopw:'還沒設定管理密碼：請在 Code.gs 填寫 ADMIN_PASSWORD，並重新部署成「新版本」。',changed:'這則留言剛剛被改過或刪除了，已重新整理列表。',empty:'姓名和留言不能空白。'};
+async function login(silent){const m=$('aLoginMsg');m.textContent='';$('aGo').disabled=true;
+ try{const d=await api('list');if(!d.ok){A.pw='';try{sessionStorage.removeItem('xj34adm')}catch(e){}if(!silent)m.textContent=ERR[d.error]||'登入失敗';return}
+  try{sessionStorage.setItem('xj34adm',A.pw)}catch(e){}
+  A.rows=d.rows;$('aLogin').hidden=true;$('aBody').hidden=false;$('aOut').hidden=false;draw()}
+ catch(e){m.textContent='連不上 Google 試算表，請檢查網路或 GAS 網址。'}
+ finally{$('aGo').disabled=false}}
+$('aLogin').onsubmit=e=>{e.preventDefault();A.pw=$('aPw').value;if(A.pw)login()};
+$('aOut').onclick=()=>{A.pw='';A.rows=[];try{sessionStorage.removeItem('xj34adm')}catch(e){}$('aPw').value='';$('aLogin').hidden=false;$('aBody').hidden=true;$('aOut').hidden=true};
+async function reload(note){const d=await api('list');if(d.ok){A.rows=d.rows;A.edit=-1;draw()}if(note)say(note,'ok')}
+function say(t,c){const m=$('aMsg');m.className='adm-msg '+(c||'');m.textContent=t;clearTimeout(say.h);say.h=setTimeout(()=>{m.textContent=''},4000)}
+$('aReload').onclick=()=>reload('已重新整理。');
+['aQ','aTopic','aShow'].forEach(id=>$(id).addEventListener('input',draw));
+function view(){const q=$('aQ').value.trim().toLowerCase(),tp=$('aTopic').value,sh=$('aShow').value;
+ return A.rows.slice().reverse().filter(x=>(!tp||x.topic===tp)&&(!sh||x.show===sh)&&(!q||(x.name+' '+x.cls+' '+x.msg+' '+x.role).toLowerCase().includes(q)))}
+function draw(){const L=view(),all=A.rows,c=s=>all.filter(x=>x.show===s).length;
+ $('aStats').innerHTML=`<span>全部<b>${all.length}</b></span><span>✅ 顯示中<b>${c('Y')}</b></span><span>🚫 已隱藏<b>${c('N')}</b></span><span>⏳ 待審<b>${c('待審')}</b></span><span>目前列表<b>${L.length}</b></span>`;
+ $('aRows').innerHTML=L.length?L.map((x,i)=>{const k=A.rows.indexOf(x);
+  if(k===A.edit)return `<tr data-k="${k}"><td>${i+1}</td><td class="tm">${fmt(x.t)}</td>
+   <td><select class="eRole">${['學生','家長','教職員','校友','來賓'].map(o=>`<option${o===x.role?' selected':''}>${o}</option>`).join('')}</select></td>
+   <td><input class="eName" maxlength="12" value="${esc(x.name)}"></td><td><input class="eCls" maxlength="8" value="${esc(x.cls)}"></td>
+   <td><select class="eTopic">${TOPICS.map(t=>`<option value="${t.k}"${t.k===x.topic?' selected':''}>${t.name}</option>`).join('')}</select></td>
+   <td><textarea class="eMsg" maxlength="300">${esc(x.msg)}</textarea></td>
+   <td><select class="eShow">${['Y','N','待審'].map(o=>`<option value="${o}"${o===x.show?' selected':''}>${SHOWN[o]}</option>`).join('')}</select></td>
+   <td class="ops"><button class="s" data-a="save">💾 儲存</button><button data-a="cancel">取消</button></td></tr>`;
+  return `<tr data-k="${k}" class="${x.show==='Y'?'':'hid'}"><td>${i+1}</td><td class="tm">${fmt(x.t)}</td><td>${esc(x.role)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.cls)}</td>
+   <td><span class="tp">${(TK[x.topic]||TK.bless).ic} ${tn(x.topic)}</span></td>
+   <td class="msgc"><span class="sw-dot" style="background:${COLORS.includes(x.color)?x.color:'#fff'}"></span>${esc(x.msg)}</td>
+   <td><button class="pill ${pc(x.show)}" data-a="toggle" title="點一下切換顯示／隱藏">${SHOWN[x.show]||esc(x.show)}</button></td>
+   <td class="ops"><button class="e" data-a="edit">✏️ 編輯</button><button class="d${A.sure===k?' sure':''}" data-a="del">${A.sure===k?'確定刪除？':'🗑️ 刪除'}</button></td></tr>`}).join('')
+  :`<tr><td colspan="9" style="text-align:center;padding:30px;color:#9a8a6a">沒有符合條件的留言</td></tr>`}
+$('aRows').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const tr=b.closest('tr'),k=+tr.dataset.k,x=A.rows[k],a=b.dataset.a;
+ if(a==='edit'){A.edit=k;A.sure=-1;draw();return}
+ if(a==='cancel'){A.edit=-1;draw();return}
+ if(a==='del'&&A.sure!==k){A.sure=k;draw();setTimeout(()=>{if(A.sure===k){A.sure=-1;draw()}},3000);return}
+ let payload={r:x.r,t:x.t,role:x.role,name:x.name,cls:x.cls,topic:x.topic,msg:x.msg,show:x.show},op='update';
+ if(a==='toggle')payload.show=x.show==='Y'?'N':'Y';
+ if(a==='save'){const v=c=>tr.querySelector(c).value.trim();Object.assign(payload,{role:v('.eRole'),name:v('.eName'),cls:v('.eCls'),topic:v('.eTopic'),msg:v('.eMsg'),show:v('.eShow')})}
+ if(a==='del'){op='delete';A.sure=-1}
+ b.disabled=true;say('處理中…');
+ try{const d=await api(op,payload);
+  if(!d.ok){say(ERR[d.error]||'操作失敗','err');if(d.error==='changed'||d.error==='badpw')await reload();return}
+  await reload();say(op==='delete'?'🗑️ 已刪除。':a==='toggle'?(payload.show==='Y'?'✅ 已設為顯示。':'🚫 已隱藏。'):'💾 已儲存。','ok')}
+ catch(err){say('連線失敗，請再試一次。','err');b.disabled=false}};
+/* 匯出 */
+const COLS=['時間','身分','姓名','班級','主題','留言','狀態'];
+const rowVals=x=>[fmt(x.t),x.role,x.name,x.cls,tn(x.topic),x.msg,(SHOWN[x.show]||x.show).replace(/^\S+\s/,'')];
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`}
+function dl(data,type,name){const u=URL.createObjectURL(new Blob(['﻿'+data],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},3000)}
+$('aCsv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ dl([COLS].concat(view().map(rowVals)).map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8','校慶留言-'+stamp()+'.csv');say('📄 已匯出 CSV。','ok')};
+$('aXls').onclick=()=>{const L=view();const td='border:1px solid #e3cfa5;padding:6px 8px;vertical-align:top;mso-number-format:"\\@";';
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>校慶留言</x:Name><x:WorksheetOptions><x:FreezePanes/><x:SplitHorizontal>2</x:SplitHorizontal><x:TopRowBottomPane>2</x:TopRowBottomPane></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body>
+<table style="border-collapse:collapse;font-family:'Microsoft JhengHei',sans-serif;font-size:12pt">
+<tr><td colspan="7" style="background:#d7263d;color:#fff;font-size:16pt;font-weight:bold;padding:10px;text-align:center">興嘉國小 34 週年校慶留言（匯出時間 ${fmt(Date.now())}，共 ${L.length} 則）</td></tr>
+<tr>${COLS.map((c,i)=>`<th style="${td}background:#2a2233;color:#fff;font-weight:bold;width:${[130,60,80,60,80,380,70][i]}px">${c}</th>`).join('')}</tr>
+${L.map((x,i)=>`<tr>${rowVals(x).map((v,j)=>`<td style="${td}background:${j===5&&COLORS.includes(x.color)?x.color:(i%2?'#fffbf2':'#ffffff')};${j===5?'white-space:normal;':''}${x.show==='Y'?'':'color:#999;'}">${esc(v)}</td>`).join('')}</tr>`).join('')}
+</table></body></html>`;
+ dl(html,'application/vnd.ms-excel;charset=utf-8','校慶留言-'+stamp()+'.xls');say('📊 已匯出 Excel。','ok')};
+$('aPrint').onclick=()=>{try{window.print()}catch(e){}};
+}
 </script>
 
 <script>
