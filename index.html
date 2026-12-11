@@ -161,20 +161,30 @@ body.proj #hero{position:fixed;inset:0;height:100vh;min-height:0;z-index:50}
 body.proj #hero .hint,body.proj #hero .go,body.proj #hero .projbtn,body.proj #tip{display:none}
 #pj{display:none}
 body.proj #pj{display:block;position:fixed;inset:0;z-index:51;pointer-events:none}
-.pj-card{position:absolute;right:3vw;bottom:5vh;width:min(40vw,720px);transition:opacity .6s,transform .6s}
-.pj-card.out{opacity:0;transform:translateY(24px)}
-.pj-card .card{margin:0;padding:clamp(18px,1.6vw,30px);animation:none;box-shadow:0 6px 0 rgba(0,0,0,.08),0 20px 40px rgba(60,30,0,.28)}
-.pj-card .card::before{width:26px;height:26px;margin-left:-13px;top:-12px}
-.pj-card .card .ph{width:clamp(56px,4.6vw,84px);height:clamp(56px,4.6vw,84px);font-size:clamp(30px,2.4vw,44px)}
-.pj-card .card .nm{font-size:clamp(22px,1.9vw,36px)}.pj-card .card .who{font-size:clamp(14px,1.1vw,20px)}
-.pj-card .card .tx{font-size:clamp(24px,2.3vw,44px);line-height:1.55;font-weight:700}
-.pj-card .card .ft{font-size:clamp(14px,1.1vw,20px)}
-.pj-n{position:absolute;right:3vw;bottom:calc(5vh - 2.2em);font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4);font-size:clamp(14px,1.1vw,20px)}
+.pj-slot{position:absolute;width:var(--w);transform:rotate(var(--rot));transition:opacity .7s,transform .7s}
+.pj-slot.out{opacity:0;transform:rotate(var(--rot)) translateY(30px) scale(.9)}
+.pj-slot .card{margin:0;width:100%;padding:clamp(18px,1.5vw,30px);animation:none;transform:none;box-shadow:0 6px 0 rgba(0,0,0,.08),0 22px 44px rgba(60,30,0,.32)}
+.pj-slot .card::before{width:28px;height:28px;margin-left:-14px;top:-13px}
+.pj-slot .card .hd{gap:14px;margin-bottom:12px}
+.pj-slot .card .ph{width:clamp(56px,4.4vw,88px);height:clamp(56px,4.4vw,88px);font-size:clamp(30px,2.3vw,46px)}
+.pj-slot .card .nm{font-size:clamp(22px,1.8vw,38px)}.pj-slot .card .who{font-size:clamp(14px,1.05vw,21px)}
+.pj-slot .card .tx{font-size:clamp(24px,2.15vw,46px);line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pj-slot .card .ft{font-size:clamp(14px,1.05vw,21px);margin-top:14px}
+/* 三張的創意位置（橫向大螢幕） */
+.pj-s0{--w:min(33vw,640px);--rot:-4deg;left:2.5vw;top:21vh}
+.pj-s1{--w:min(35vw,680px);--rot:2deg;left:50%;margin-left:calc(min(35vw,680px) / -2);bottom:6vh}
+.pj-s2{--w:min(32vw,620px);--rot:4.5deg;right:2.5vw;top:15vh}
 .pj-count{position:absolute;left:2.4vw;top:3vh;background:#fff;border-radius:22px;padding:.4em 1em;text-align:center;font-weight:900;color:var(--ink);box-shadow:0 4px 0 #e6cfa0,0 8px 18px rgba(0,0,0,.15);font-size:clamp(14px,1.1vw,20px)}
 .pj-count b{display:block;font-family:Fredoka,sans-serif;font-size:2.4em;line-height:1;color:var(--red)}
 .pj-exit{position:fixed;right:14px;top:14px;z-index:52;pointer-events:auto;border:0;border-radius:12px;padding:.45em 1em;font-weight:700;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;opacity:.55}
 .pj-exit:hover{opacity:1}
-@media (max-aspect-ratio:1/1){.pj-card{left:4vw;right:4vw;width:auto;bottom:9vh}.pj-n{bottom:calc(9vh - 2em);right:4vw}.pj-count{top:auto;left:4vw;bottom:calc(9vh - 2.6em);padding:.1em .7em;font-size:13px;display:flex;align-items:center;gap:.4em}.pj-count b{font-size:1.6em;display:inline}.pj-exit{top:auto;bottom:10px;right:10px}}
+@media (max-aspect-ratio:1/1){
+ .pj-s0{--w:84vw;--rot:-2.5deg;left:5vw;top:19vh}
+ .pj-s1{--w:84vw;--rot:2deg;left:auto;right:5vw;margin-left:0;bottom:8vh}
+ .pj-s2{display:none}
+ .pj-slot .card .tx{-webkit-line-clamp:4}
+ .pj-count{top:auto;left:4vw;bottom:2vh;padding:.1em .7em;font-size:13px;display:flex;align-items:center;gap:.4em}.pj-count b{font-size:1.6em;display:inline}
+ .pj-exit{top:auto;bottom:10px;right:10px}}
 </style>
 </head>
 <body>
@@ -239,8 +249,7 @@ body.proj #pj{display:block;position:fixed;inset:0;z-index:51;pointer-events:non
 
 <div id="pj" aria-live="polite">
   <div class="pj-count"><b id="pjTotal">0</b>則祝福</div>
-  <div class="pj-card out" id="pjCard"></div>
-  <div class="pj-n" id="pjN"></div>
+  <div class="pj-slot pj-s0 out"></div><div class="pj-slot pj-s1 out"></div><div class="pj-slot pj-s2 out"></div>
   <button class="pj-exit" id="pjExit" type="button">✕ 離開投影</button>
 </div>
 <footer>嘉義市興嘉國民小學 ・ 34 週年校慶</footer>
@@ -723,17 +732,20 @@ document.fonts&&document.fonts.ready.then(()=>{banner.material.map=bannerTex();b
 })();
 
 /* ---------- 全螢幕投影 ---------- */
-(function(){let timer=null,idx=-1,poll=null;const STAY=7000;
- function list(){return items.slice()}
- function show(){const L=list(),box=$('pjCard');$('pjTotal').textContent=L.length;
-  if(!L.length){box.innerHTML='<article class="card" style="background:#fff3a8;--r:0deg;--pin:#e63946"><div class="tx">歡迎掃描 QR Code，寫下給興嘉的生日祝福！🎈</div></article>';box.classList.remove('out');$('pjN').textContent='';return}
-  idx=(idx+1)%L.length;box.classList.add('out');
-  setTimeout(()=>{box.innerHTML=cardHTML(L[idx]);box.classList.remove('out');$('pjN').textContent=`第 ${idx+1} / ${L.length} 則`},600)}
+(function(){let timers=[],idx=-1,poll=null,slotI=0;const STAY=9000;
+ const slots=()=>[...document.querySelectorAll('.pj-slot')].filter(e=>getComputedStyle(e).display!=='none');
+ function next(){const L=items.slice();$('pjTotal').textContent=L.length;if(!L.length)return null;
+  const shown=slots().map(e=>e.dataset.k);for(let i=0;i<L.length;i++){idx=(idx+1)%L.length;const m=L[idx],k=m.t+'|'+m.msg;if(L.length<=3||!shown.includes(k))return m}return L[idx]}
+ function fill(el){const m=next();if(!m){el.innerHTML='<article class="card" style="background:#fff3a8;--pin:#e63946"><div class="tx">歡迎掃描 QR Code，寫下給興嘉的生日祝福！🎈</div></article>';el.classList.remove('out');return}
+  el.classList.add('out');setTimeout(()=>{el.dataset.k=m.t+'|'+m.msg;el.innerHTML=cardHTML(m);el.classList.remove('out')},700)}
+ function tick(){const S=slots();if(!S.length)return;fill(S[slotI%S.length]);slotI++}
  function enter(){if(document.body.classList.contains('proj'))return;document.body.classList.add('proj');window.scrollTo(0,0);dispatchEvent(new Event('resize'));
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
-  idx=-1;show();timer=setInterval(show,STAY);poll=setInterval(()=>{if(GAS_URL&&!document.hidden)load()},20000);if(location.hash!=='#show')history.replaceState(null,'','#show')}
- function exit(){if(!document.body.classList.contains('proj'))return;document.body.classList.remove('proj');clearInterval(timer);clearInterval(poll);dispatchEvent(new Event('resize'));
+  idx=-1;slotI=0;document.querySelectorAll('.pj-slot').forEach(e=>{e.classList.add('out');e.dataset.k=''});
+  slots().forEach((e,i)=>timers.push(setTimeout(()=>fill(e),300+i*500)));
+  timers.push(setInterval(tick,STAY/3));poll=setInterval(()=>{if(GAS_URL&&!document.hidden)load()},20000);if(location.hash!=='#show')history.replaceState(null,'','#show')}
+ function exit(){if(!document.body.classList.contains('proj'))return;document.body.classList.remove('proj');timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];clearInterval(poll);dispatchEvent(new Event('resize'));
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(location.hash==='#show')history.replaceState(null,'',location.pathname+location.search)}
  $('projBtn').onclick=enter;$('projBtn2').onclick=enter;$('pjExit').onclick=exit;
  addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
@@ -743,6 +755,7 @@ document.fonts&&document.fonts.ready.then(()=>{banner.material.map=bannerTex();b
 </script>
 </body>
 </html>
+
 
 
 
